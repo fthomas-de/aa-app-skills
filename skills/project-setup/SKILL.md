@@ -4,7 +4,7 @@ description: >
   Sets up a new or existing Alliance Auth / Django app so that /commit and
   /push work right away: the machine's "## AA environment" block, the aa-test
   runner, a CLAUDE.md with the uniform "## Release" block, a Keep-a-Changelog
-  CHANGELOG, docs/HANDOVER.md, translation tests tagged
+  CHANGELOG, docs/HANDOVER.md, docs/DECISIONS.md, translation tests tagged
   @tag("translations"), and the app installed into the dev instance. Only on
   an explicit /project-setup.
 disable-model-invocation: true
@@ -64,7 +64,8 @@ Read once, show the user briefly:
   with `__version__`; if missing, propose `__version__ = "0.0.1"`)
 - installed in the venv (`<python> -m pip show <distribution>`) and listed in
   the local settings? Step 1a takes care of both.
-- `CHANGELOG.md`, `docs/HANDOVER.md`, `CLAUDE.md` present?
+- `CHANGELOG.md`, `docs/HANDOVER.md` (lines), `docs/DECISIONS.md`,
+  `CLAUDE.md` present?
 - tests: `<app>/tests/` present? Translation tests?
 - translations: `<app>/locale/` with catalogues? Which languages? A project
   tool like `tools/translate.py`?
@@ -118,9 +119,12 @@ no machine paths and can be committed.
 Missing: copy `templates/CHANGELOG.md`. Existing without `[Unreleased]`: add
 that section at the top, touch nothing else.
 
-## 4 · docs/HANDOVER.md
+## 4 · docs/HANDOVER.md and docs/DECISIONS.md
 
-Missing: copy `templates/HANDOVER.md` and fill in what step 1 found.
+Missing: copy `templates/HANDOVER.md` and `templates/DECISIONS.md`, fill in
+what step 1 found. An existing HANDOVER without the note that
+`docs/DECISIONS.md` is read only when needed gets that note, nothing else.
+Over 300 lines: say so - `/push` shortens it.
 
 ## 5 · Separate the translation tests
 
@@ -143,7 +147,7 @@ Claude Code loads a project's `CLAUDE.md` only when the session starts in
 the repo. If the user starts sessions somewhere else (a collection folder,
 the home directory) and uses auto-memory, offer a `project` memory: where the
 repo lives, its remote, and "read `CLAUDE.md` and `docs/HANDOVER.md` before
-working". Otherwise skip.
+working, `docs/DECISIONS.md` only when needed". Otherwise skip.
 
 ## 7 · Wrap-up
 

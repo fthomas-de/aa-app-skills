@@ -79,6 +79,11 @@ The file named by `Version file`:
 - Otherwise check whether it was already changed since the last commit
   (`git diff HEAD -- <file>`). If not: patch level +1 (0.3.7 → 0.3.8).
 
+Of `CHANGELOG.md` read only the head - the running section and the newest
+version (Read with `limit`, about 40 lines, more only if the running section
+is longer) - never the whole file: changelogs grow past 100 KB. The Edit
+tool works after such a partial read.
+
 Then move the contents of the section named by `Changelog section` into a
 new section `## [<version>] - <today's date>` below it; the running section
 stays behind, empty. Do not reword anything, only sort it in. If the section

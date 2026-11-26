@@ -7,8 +7,8 @@ one-time project setup that makes both work.
 | Skill | What it does |
 |---|---|
 | `/commit` | Test suite without translation tests, checks, translations if texts changed, translation tests, version +0.0.1 (or the one you name) with `CHANGELOG.md` split onto it, then a local commit. No push. |
-| `/push` | Update `docs/HANDOVER.md` for the next session, release commit, tag `v<version>` with the version `/commit` set, push of branch and tag. Pushes without asking only when nothing stood out. |
-| `/project-setup` | Sets up the machine once (`## AA environment`, `aa-test`) and each app (`CLAUDE.md` with `## Release`, `CHANGELOG.md`, `docs/HANDOVER.md`, tagged translation tests, installed into the dev instance). |
+| `/push` | Update `docs/HANDOVER.md` (at most 300 lines) and `docs/DECISIONS.md` for the next session, release commit, tag `v<version>` with the version `/commit` set, push of branch and tag. Pushes without asking only when nothing stood out. |
+| `/project-setup` | Sets up the machine once (`## AA environment`, `aa-test`) and each app (`CLAUDE.md` with `## Release`, `CHANGELOG.md`, `docs/HANDOVER.md`, `docs/DECISIONS.md`, tagged translation tests, installed into the dev instance). |
 
 All three run only when you type them (`disable-model-invocation: true`).
 

@@ -2,7 +2,8 @@
 name: push
 description: >
   Publishes the committed state of an Alliance Auth / Django app: update
-  docs/HANDOVER.md for a fresh session, release commit and tag v<version>
+  docs/HANDOVER.md (at most 300 lines) and docs/DECISIONS.md for a fresh
+  session, release commit and tag v<version>
   (the version /commit set), then push branch and tag - without asking when
   nothing stood out, otherwise ask first. Expects the work to be committed
   with /commit, which already bumped the version and split the CHANGELOG.
@@ -31,7 +32,8 @@ included - the way `Shell` says.
 - `git status -s`: if uncommitted code changes are lying around, stop, name
   them (which files, briefly what) and settle both in one question: should
   they be committed first (with `/commit`), and should the push happen
-  anyway? A release commit only takes HANDOVER along.
+  anyway? A release commit only takes the handover files along
+  (`docs/HANDOVER.md`, `docs/DECISIONS.md`, `CLAUDE.md`).
 - `git log --oneline @{u}..HEAD`: the commits that go out. If the list is
   empty, stop and say so.
 - `<version>` is the one in the `Version file` at HEAD. It must differ from
@@ -41,23 +43,39 @@ included - the way `Shell` says.
 
 ## 1 · Write the handover
 
-Update `docs/HANDOVER.md` so that a new Claude session can continue right
-away:
+Every session reads `docs/HANDOVER.md` in full at the start, so it stays at
+**300 lines at most**. Update it so that a new Claude session can continue
+right away - rewrite sections, never append; the file describes a moment,
+the history is the CHANGELOG's job:
 
-- version and date of this state
-- what this version added (briefly, pointing to the CHANGELOG)
+- **State**: replace the section. It holds only the current version with its
+  date and the versions not deployed yet, each with its prod steps
+  (migrations, `collectstatic`, recomputation). Older versions live only in
+  the CHANGELOG - no per-version history, no counts per version.
+- what the app does today, in two or three sentences
 - open points, known bugs, sensible next steps
-- the user's decisions from this session that are not in the code
 - state of the dev instance (unapplied migrations, seeded data)
-- traps this session lost time on
 
-Rewrite existing sections and delete what is outdated instead of appending -
-the file describes a moment, not a history (that is the CHANGELOG's job).
-Lasting rules belong in `CLAUDE.md`, not here.
+Delete what is outdated. No sections like "Decisions of the <date> session".
+Two things go elsewhere:
+
+- **Decisions** of the user that hold for good and cannot be seen in the
+  code go into `docs/DECISIONS.md`, sorted by topic, without a session date.
+  Replace the entry on the same subject instead of adding one, delete
+  superseded ones. If the file is missing, create it in the shape of
+  `/project-setup`'s `templates/DECISIONS.md` and say so.
+- **Lasting traps and rules** go briefly into the app's `CLAUDE.md`.
+
+HANDOVER keeps its note that `docs/DECISIONS.md` is read only when needed
+(`grep` or one section); add it if missing.
+
+Then `wc -l docs/HANDOVER.md`. Over 300: shorten it before the release
+commit - outdated points and whatever repeats the CHANGELOG, `CLAUDE.md` or
+`DECISIONS.md` go first - and report lines before → after.
 
 ## 2 · Release commit
 
-Stage HANDOVER by path. Write the message with the
+Stage the handover files step 1 changed by path. Write the message with the
 Write tool to `<repo>/.git/CLAUDE_COMMIT_MSG`, then
 `git commit -F .git/CLAUDE_COMMIT_MSG && rm .git/CLAUDE_COMMIT_MSG` - never
 through a heredoc. Commit only after the Write succeeded, in a later message;
@@ -118,5 +136,6 @@ Short, about six lines at most:
   `v<version>` (pushed or not)
 - pushed commits (count, subjects)
 - what the CHANGELOG lists under the pushed versions (keywords)
-- what HANDOVER.md names as next steps
+- what HANDOVER.md names as next steps, its line count (and before → after
+  if step 1 shortened it)
 - note: start a new session for the next topic

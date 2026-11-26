@@ -29,6 +29,22 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - `/commit` ends by asking whether to run `/push` next, instead of only
   mentioning it.
+- `docs/DECISIONS.md` per app (template in `/project-setup`): the user's
+  lasting decisions, sorted by topic, without session dates. `/push` writes
+  new decisions there, replacing the entry on the same subject, and no longer
+  into HANDOVER; sessions read it only when needed.
+
+### Changed
+
+- `/push` keeps `docs/HANDOVER.md` at 300 lines at most, checks with `wc -l`
+  and shortens it before the release commit. Every session reads the file in
+  full, and appended version blocks and dated decision lists had grown it to
+  114 KB (~31k tokens) in one app. The State section holds only the current
+  and the undeployed versions with their prod steps; older ones live only in
+  the CHANGELOG. Lasting traps go into the app's `CLAUDE.md`. The HANDOVER
+  template loses its Decisions and Traps sections.
+- `/commit` reads only the head of `CHANGELOG.md` (running section and newest
+  version, Read with `limit`) instead of the whole file, which reaches 114 KB.
 
 ### Fixed
 
