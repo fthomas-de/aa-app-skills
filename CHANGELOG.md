@@ -45,6 +45,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   template loses its Decisions and Traps sections.
 - `/commit` reads only the head of `CHANGELOG.md` (running section and newest
   version, Read with `limit`) instead of the whole file, which reaches 114 KB.
+- `/commit` skips the translation tests when step 2 was skipped and no
+  catalogue under `locale/` changed since the last commit; they could only
+  repeat the last result. The summary says they were skipped.
 
 ### Fixed
 

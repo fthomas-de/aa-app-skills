@@ -68,8 +68,11 @@ points to). In general:
 
 ## 3 · Translation tests only
 
-Run the line `Translation tests` (skip it when the tool from step 2 already
-ran them, or there are none). Failure as in step 1: fix, report, ask.
+Run the line `Translation tests`. Skip it when the tool from step 2 already
+ran them, when there are none, or when step 2 was skipped and
+`git status -s -- \*/locale/\*` is empty: the catalogues are unchanged since
+the last commit, so the tests can only repeat its result. Failure as in
+step 1: fix, report, ask.
 
 ## 4 · Version and CHANGELOG
 
@@ -116,7 +119,7 @@ Short, about six lines at most:
 
 - commit hash and subject, version old → new
 - tests: X passed (without translation tests), checks ok, translation tests
-  Y passed / not applicable
+  Y passed / skipped (catalogues unchanged) / not applicable
 - translated: yes (which texts) / not needed
 - what was fixed along the way, if anything
 
